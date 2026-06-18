@@ -1,0 +1,93 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    /* Why reset: Removes browser inconsistencies */
+}
+
+/* 2. Add background color to page */
+body {
+    background-color: black;
+    /* 3. Add Font family */
+    font-family: 'Poppins', sans-serif;
+    /* 4. Text color White */
+    color: white;
+}
+
+/* Step 4: Apply Style to the hero-section */
+.hero-section {
+    /* 1. Apply flex-box */
+    display: flex;
+    /* 2. Center content horizontally and vertically */
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    /* 3. Apply flex-wrap so cards go to next line on small screens */
+    flex-wrap: wrap;
+    /* Why wrap: Without it, cards shrink and overflow on small screens */
+    /* 4. Padding and gap */
+    padding: 40px 20px;
+    gap: 30px;
+    /* Why gap: Creates space between cards without using margin tricks */
+}
+
+/* Step 5: Style the image/poster */
+.poster-card {
+    /* Container for each movie */
+    text-align: center;
+    /* Why style one card first: Fix layout once, then duplicate. Saves time */
+    flex: 1 1 200px;
+    /* flex: grow shrink basis = can grow, can shrink, base 200px */
+    max-width: 250px;
+    /* max-width: prevents cards getting too big on large screens */
+}
+
+.poster {
+    /* 1. Width */
+    width: 200px;
+    /* 2. Height auto to maintain aspect ratio */
+    height: auto;
+    /* 3. Border radius */
+    border-radius: 12px;
+    /* 4. Box shadow */
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+    /* m4. Transition for smooth hover */
+    transition: transform 0.3s ease;
+    /* 5. On hover: zoom effect */
+}
+
+.poster:hover {
+    transform: scale(1.08);
+    /* Why transform scale: Grows card slightly on hover for interactive feel */
+    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+}
+
+/* Step 6: Style the movie name and ratings/genre */
+.poster-card h2 {
+    /* 1. Font-size */
+    font-size: 1.1rem;
+    /* 2. Margin */
+    margin: 10px 0 5px 0;
+    font-weight: 600;
+}
+
+.poster-card p {
+    font-size: 0.9rem;
+    color: #b3b3b3;
+    /* Lighter color for secondary info = visual hierarchy */
+}
+
+/* Step 8: Responsive Layout */
+/* Flexbox + flex-wrap already makes it responsive */
+/* On desktop: cards in row. */
+
+/* Extra: Make it look more like Netflix */
+@media (max-width: 600px) {
+    .hero-section {
+        gap: 20px;
+    }
+    .poster {
+        width: 150px;
+    }
+}
+
